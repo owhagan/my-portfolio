@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header Section */
+        header {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+
+        .header-info {
+            font-size: 0.9rem;
+            color: #bdc3c7;
+        }
+
+        .header-info a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        /* Experience Section */
+        .experience {
+            padding: 3rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .experience h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .job {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .job:last-child {
+            border-bottom: none;
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.3rem;
+        }
+
+        .company {
+            font-size: 1.1rem;
+            color: #667eea;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: #999;
+            margin-bottom: 0.8rem;
+        }
+
+        .job-description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 0.8rem;
+        }
+
+        .job-description ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .job-description li {
+            margin-bottom: 0.4rem;
+            color: #555;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #3498db;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #3498db;
+            color: white;
+            padding: 0.8rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+
+        .cta-button:hover {
+            background-color: #2980b9;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* About Me Section */
+        .about {
+            padding: 3rem 0;
+            border-bottom: 1px solid #ecf0f1;
+        }
+
+        .about h2 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .about p {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Skills Section */
+        .skills {
+            padding: 3rem 0;
+        }
+
+        .skills h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-card {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .skill-card h3 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-card p {
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">Wayne Hagan</div>
+            <nav>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Olen Wayne Hagan</h1>
+        <p>System Administrator | IT Engineer | Senior Project Manager</p>
+        <p style="font-size: 1rem; margin-top: 1rem; font-style: italic;">"Driven and inquisitive; brings can-do attitude and passion for new challenges and learning"</p>
+        <a href="#experience" class="cta-button">View Experience</a>
+    </section>
+
+    <!-- About Me Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>
+                Highly competent, adaptable and analytical IT Engineer & Systems IT professional offering expertise in project management, IT infrastructure, software development and stakeholder engagement. Technically savvy; adept at conceptualizing complex software architectures with extensive knowledge of emerging technologies. Consistent in designing solutions for challenging issues whilst adhering to functional requirements. Comfortable working in complex and high-pressure work environments, adapt at formulating scalable applications for future growth. Possesses excellent interpersonal skills resulting in winning team outcomes. Self-motivated and results-driven professional backed by strong IT skills, analytical thinking, and troubleshooting capabilities.
+            </p>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            
+            <div class="job">
+                <div class="job-title">Patrol Deputy</div>
+                <div class="company">Gunnison County Sheriff's Office, Gunsison, Colorado</div>
+                <div class="job-date">April 2024 – Present</div>
+                <div class="job-description">
+                    Conducted numerous safety and security checks of county buildings and properties. Provided emergency assistance to citizens in need. Performed public order and community policing duties. Engaged in sensitive investigations and provided courtroom support. Benefited service and protection to the public, facility and students of the county. Issued citations and warnings in accordance with policy.
+                    <ul>
+                        <li>Attended coursework on investigations held in Denver, Colorado by Legal and Liability Risk Management</li>
+                        <li>Attended coursework on interview and interrogation techniques held in Denver, Colorado by Legal and Liability Risk Management</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-title">System Administrator | IT Support | Investigator – High-Tech Crimes</div>
+                <div class="company">Winn Parish Sheriff's Office, Winnfield, Louisiana</div>
+                <div class="job-date">November 2015 – Present</div>
+                <div class="job-description">
+                    Accountable for operating multiple on and off-site servers & systems, troubleshot issues, ensured business continuity, and functioned as point of contact for all technical matters. Led transformation methodologies, established application performance, and assured seamless maintenance of IT infrastructure. Trained employees on diverse technical aspects. Coordinated and executed network communication projects whilst managing IT network security implementations.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2>Core Competencies</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Cyber Security & Investigations</h3>
+                    <p>Security audits and threat investigations</p>
+                </div>
+                <div class="skill-card">
+                    <h3>IT Infrastructure</h3>
+                    <p>Server management, systems administration</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Process Improvement</h3>
+                    <p>Business optimization and reengineering</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Risk Management</h3>
+                    <p>Risk assessment and mitigation strategies</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Software Development</h3>
+                    <p>Application design and implementation</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Project Management</h3>
+                    <p>Agile projects and team leadership</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Troubleshooting & Support</h3>
+                    <p>Technical problem resolution</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Communication & Negotiation</h3>
+                    <p>Stakeholder engagement and leadership</p>
+                </div>
+                <div class="skill-card">
+                    <h3>SDLC & Architecture</h3>
+                    <p>Systems design and lifecycle management</p>
+                </div>
+                <div class="skill-card">
+                    <h3>Business/Technical Strategy</h3>
+                    <p>Strategic planning and implementation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section style="background-color: #ecf0f1; padding: 2rem 0;" id="contact">
+        <div class="container" style="text-align: center;">
+            <h2>Get In Touch</h2>
+            <p style="margin-bottom: 1rem;">Montrose, Colorado | (228) 314-0104</p>
+            <p style="margin-bottom: 0.5rem;"><a href="mailto:ohagan@hawkeys.aleas.com" style="color: #3498db; text-decoration: none;">ohagan@hawkeys.aleas.com</a></p>
+            <p><a href="https://linkedin.com/in/ohagan" style="color: #3498db; text-decoration: none;">LinkedIn Profile</a> | <a href="https://github.com/owh" style="color: #3498db; text-decoration: none;">GitHub</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Olen Wayne Hagan. All rights reserved.</p>
+    </footer>
+</body>
+</html>
